@@ -6,4 +6,6 @@ Prohlížečový manažer esportového týmu taktické střílečky (fiktivní t
 
 **Verze 1.0 (Pouštní brána):** https://dezanevi.github.io/cs-club-manager/v1.0/
 
+**Verze 1.1 (tři ligy, starší systém turnajů a uložené hry):** https://dezanevi.github.io/cs-club-manager/v1.1/
+
 Celá hra je v jednom souboru `index.html`, ukládá se do localStorage prohlížeče.
