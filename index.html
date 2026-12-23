@@ -535,9 +535,9 @@ if(!NOLG()){G.cur={k:'L',pair:G.sched[G.md].find(p=>p.includes(0))};G.ser=null;G
 if(G.acad&&G.acad.pl.length)trainTeam({roster:G.acad.pl},'ALL',1,{k:ACAD[G.acad.l].k});
 if(NOLG())return quietWeek();
 G.stage='pre';tab='zapas';save();render()}
-function step(){if(G.stage!=='idle'||G.ci>=G.cal.length||(G.dabs??0)>=evAbs(G.ci))return advance();G.dabs=(G.dabs??0)+1;save();render()}
+function step(){goEv()}
 function goEv(){if(G.stage==='idle'&&G.ci<G.cal.length)G.dabs=Math.max(G.dabs??0,evAbs(G.ci));advance()}
-function skipEv(){if(G.stage!=='idle'||G.ci>=G.cal.length)return advance();let n=0;while(n++<40&&G.stage==='idle'&&G.ci<G.cal.length){const e=G.cal[G.ci],ea=evAbs(G.ci);if(!(e.k==='L'&&NOLG())){if((G.dabs??0)<ea){G.dabs=ea;save();return render()}return advance()}
+function skipEv(){if(G.stage!=='idle'||G.ci>=G.cal.length)return advance();let n=0;while(n++<40&&G.stage==='idle'&&G.ci<G.cal.length){const e=G.cal[G.ci],ea=evAbs(G.ci);if(!(e.k==='L'&&NOLG())){G.dabs=Math.max(G.dabs??0,ea);return advance()}
 const b0=(G.bids||[]).length;G.dabs=ea;advance();if(document.querySelector('#modal .modal')||(G.bids||[]).length>b0)return}save();render()}
 document.addEventListener('keydown',e=>{if(e.code!=='Space'&&e.key!==' ')return;const t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable))return;if(!G||document.querySelector('#modal .modal')||(tab==='zapas'&&G.stage==='live'))return;const b=document.getElementById('go');if(!b)return;e.preventDefault();if(t&&t.blur)t.blur();b.click()});
 function quietWeek(){for(const L of Object.values(G.oths||{}))for(const pr of L.sched[G.md]||[]){const v=newVeto(pr);vetoAuto(v);applyResult(new Match(T(pr[0]),T(pr[1]),v.map).runInstant(),0,L)}
@@ -889,7 +889,7 @@ const NAVG=[['prehled','Přehled',['prehled']],['tym','Tým',['soupiska','taktik
 const navLast={},tabName=k=>(TABS.find(x=>x[0]===k)||[k,k])[1];
 function render(){if(!G)return renderStart();const me=ME(),st=standings(),pos=st.findIndex(x=>x.t.user)+1;
 if(tab!=='zapas'&&live){stopLive()}
-const ev=G.cal[G.ci],atEv=!ev||G.stage!=='idle'||(G.dabs??0)>=evAbs(G.ci),btn=G.stage==='pre'?'K zápasu':!ev?'Uzavřít sezónu':!atEv?'Pokračovat · další den':ev.k==='C'?CUPS[ev.c].n+' ▸':ev.k==='P'?'Playoff 1. ligy ▸':NOLG()?'Týdenní trénink ▸':'Ligový zápas ▸';
+const ev=G.cal[G.ci],atEv=!ev||G.stage!=='idle'||(G.dabs??0)>=evAbs(G.ci),btn=G.stage==='pre'?'K zápasu':!ev?'Uzavřít sezónu':ev.k==='C'?CUPS[ev.c].n+' ▸':ev.k==='P'?'Playoff 1. ligy ▸':NOLG()?'Týdenní trénink ▸':'Ligový zápas ▸';
 document.getElementById('app').innerHTML=`<header class="top"><div class="brandrow"><div class="brand">${esc(me.name)}<small>CS Club Manager</small></div><button id="menu" class="sm">☰ Hlavní menu</button></div>
 <div class="kpis"><div class="kpi"><span>Dnes</span><b>${todayTxt()}</b></div><div class="kpi"><span>Sezóna / týden</span><b>${G.season} / ${Math.min(wkOf(G.ci)+1,17)} z 17</b></div><div class="kpi"><span>Reputace</span><b>${G.rep.toFixed(0)} · ${repTier(G.rep)}</b></div><div class="kpi"><span>Pozice</span><b>${NOLG()?'Open scéna':pos+'. místo · '+G.div+'. liga'}</b></div><div class="kpi"><span>Hotovost</span><b class="${G.budget<0?'bad':''}">${money(G.budget)}</b></div><div class="kpi"><span>Odhad na konci sezóny</span><b>${ev||G.stage!=='idle'?money(G.budget+statement(false).net-(G.fin.now||0)):'–'}</b></div><div class="kpi"><span>Síla týmu</span><b>${teamOvr(me).toFixed(1)}</b></div><div class="kpi"><span>Sehranost</span><b>${(me.chem??50).toFixed(0)}</b></div></div>
 <div class="row acts" style="gap:8px">${ev&&G.stage==='idle'?'<button id="skip" title="Posune čas k nejbližšímu zápasu, turnaji nebo nabídce">Přeskočit k další události ⏭</button>':''}<button class="pri" id="go" title="Mezerník">${btn}</button></div></header>
